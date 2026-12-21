@@ -1,6 +1,6 @@
 {
   "name": "@wout4375975/mrsubsidie-pm-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Gedeelde TypeScript-kern voor Mistersubsidie projectmanagementportals.",
   "type": "module",
   "private": false,
@@ -94,6 +94,16 @@
       "types": "./dist/ui/utils.d.ts",
       "import": "./dist/ui/utils.js",
       "require": "./dist/ui/utils.cjs"
+    },
+    "./regelingen": {
+      "types": "./dist/regelingen/index.d.ts",
+      "import": "./dist/regelingen/index.js",
+      "require": "./dist/regelingen/index.cjs"
+    },
+    "./partner-documents": {
+      "types": "./dist/partner-documents.d.ts",
+      "import": "./dist/partner-documents.js",
+      "require": "./dist/partner-documents.cjs"
     },
     "./package.json": "./package.json"
   },

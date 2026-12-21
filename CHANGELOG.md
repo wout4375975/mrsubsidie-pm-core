@@ -2,6 +2,12 @@
 
 Alle relevante wijzigingen aan deze package worden in dit bestand vastgelegd.
 
+## 0.3.0 — 2026-12-21
+
+- Nieuwe ingang `./regelingen`: de regelingconfiguraties SLIM, MIT en HOP (percentage, kostentypen, verplichte bewijsstukken, rapportagestructuur) plus `REGELING_CODES`, `getRegelingConfigForCode`, `isRegelingCode` en `isRegelingType`. Inhoud ongewijzigd overgenomen uit de gedeelde portal (`portal-v1.0.1`).
+- Nieuwe ingang `./partner-documents`: `PARTNER_DOCUMENT_CATEGORIES` en het type `PartnerDocumentCategory`.
+- Geen nieuwe dependencies; de UI-ingangen zijn ongewijzigd.
+
 ## Onversieerde distributiewijziging — 2026-10-09
 
 - De core-repository is openbaar en wordt de standaarddistributieroute voor tokenloze portals.
