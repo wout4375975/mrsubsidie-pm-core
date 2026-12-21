@@ -1,38 +1,6 @@
-import { PartnerDocumentCategory } from '../partner-documents.js';
-
-declare const REGELING_TYPES: readonly ["slim", "mit", "hop"];
-type RegelingType = (typeof REGELING_TYPES)[number];
-declare const COST_TYPE_CODES: readonly ["staff_hours", "equipment", "materials", "subcontracting", "depreciation", "other"];
-type CostTypeCode = (typeof COST_TYPE_CODES)[number];
-type CostTypeOption = {
-    value: CostTypeCode;
-    label: string;
-    description: string;
-    isSubsidizableByDefault: boolean;
-};
-type RegelingDocumentRequirements = {
-    monthly: readonly PartnerDocumentCategory[];
-    end: readonly PartnerDocumentCategory[];
-};
-type RegelingReportStructure = {
-    dashboardLabel: string;
-    periodLabel: string;
-    requiredSections: readonly string[];
-};
-type RegelingConfig = {
-    type: RegelingType;
-    label: string;
-    defaultSubsidyPercentage: number;
-    calculationMethod: string;
-    costTypeOptions: readonly CostTypeOption[];
-    documentRequirements: RegelingDocumentRequirements;
-    reportStructure: RegelingReportStructure;
-};
-
-declare const REGELING_CODES: readonly ["SLIM", "MIT", "HOP"];
-type RegelingCode = (typeof REGELING_CODES)[number];
-declare function isRegelingCode(value: string): value is RegelingCode;
-declare function getRegelingConfigForCode(code: RegelingCode): RegelingConfig;
+import { a as RegelingConfig, b as RegelingType } from '../registry-qvcWBm-5.js';
+export { C as COST_TYPE_CODES, c as CostTypeCode, d as CostTypeOption, e as REGELING_CODES, f as REGELING_TYPES, R as RegelingCode, g as RegelingDocumentRequirements, h as RegelingReportStructure, i as getRegelingConfigForCode, j as isRegelingCode } from '../registry-qvcWBm-5.js';
+import '../partner-documents.js';
 
 declare const slimRegeling: RegelingConfig;
 
@@ -42,4 +10,4 @@ declare const hopRegeling: RegelingConfig;
 
 declare function isRegelingType(value: string): value is RegelingType;
 
-export { COST_TYPE_CODES, type CostTypeCode, type CostTypeOption, REGELING_CODES, REGELING_TYPES, type RegelingCode, type RegelingConfig, type RegelingDocumentRequirements, type RegelingReportStructure, type RegelingType, getRegelingConfigForCode, hopRegeling, isRegelingCode, isRegelingType, mitRegeling, slimRegeling };
+export { RegelingConfig, RegelingType, hopRegeling, isRegelingType, mitRegeling, slimRegeling };

@@ -1,6 +1,6 @@
 {
   "name": "@wout4375975/mrsubsidie-pm-core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Gedeelde TypeScript-kern voor Mistersubsidie projectmanagementportals.",
   "type": "module",
   "private": false,
@@ -105,6 +105,11 @@
       "import": "./dist/partner-documents.js",
       "require": "./dist/partner-documents.cjs"
     },
+    "./project-config": {
+      "types": "./dist/project-config.d.ts",
+      "import": "./dist/project-config.js",
+      "require": "./dist/project-config.cjs"
+    },
     "./package.json": "./package.json"
   },
   "repository": {
@@ -125,6 +130,9 @@
     "release:prepare": "pnpm build && git add --all dist && pnpm verify:git-artifact",
     "pack:check": "rm -rf .artifacts && pnpm pack --pack-destination .artifacts && node scripts/verify-packed-tarball.mjs",
     "release:check": "pnpm lint && pnpm check && pnpm test && pnpm build && pnpm verify:package && pnpm verify:git-artifact && pnpm pack:check"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
   },
   "peerDependencies": {
     "@radix-ui/react-avatar": "^1.1.10",

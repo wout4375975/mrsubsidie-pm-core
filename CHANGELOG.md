@@ -2,6 +2,11 @@
 
 Alle relevante wijzigingen aan deze package worden in dit bestand vastgelegd.
 
+## 0.4.0 — 2026-12-21
+
+- Nieuwe ingang `./project-config`: `createProjectConfig(environment)` valideert de `PROJECT_*`- en `AIRTABLE_BASE_ID`-instellingen van een deployment en bouwt de projectconfiguratie (`ProjectConfig`, `ProjectEnvironment`). Inhoud ongewijzigd overgenomen uit de gedeelde portal (`portal-v1.0.2`); de functie is puur, de portal houdt de cache en leest `process.env`.
+- Nieuwe dependency: `zod` (^4.1.12), dezelfde versie die de portals al gebruiken.
+
 ## 0.3.0 — 2026-12-21
 
 - Nieuwe ingang `./regelingen`: de regelingconfiguraties SLIM, MIT en HOP (percentage, kostentypen, verplichte bewijsstukken, rapportagestructuur) plus `REGELING_CODES`, `getRegelingConfigForCode`, `isRegelingCode` en `isRegelingType`. Inhoud ongewijzigd overgenomen uit de gedeelde portal (`portal-v1.0.1`).
