@@ -4,6 +4,7 @@ export default defineConfig({
   entry: [
     "src/index.ts",
     "src/partner-documents.ts",
+    "src/project-config.ts",
     "src/regelingen/index.ts",
     "src/ui/*.ts",
     "src/ui/*.tsx",

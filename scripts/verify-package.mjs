@@ -25,7 +25,7 @@ const requiredFiles = [
   "dist/index.js",
   "dist/index.cjs",
   "dist/index.d.ts",
-  ...["partner-documents", "regelingen/index"].flatMap(entry => [
+  ...["partner-documents", "project-config", "regelingen/index"].flatMap(entry => [
     `dist/${entry}.js`,
     `dist/${entry}.cjs`,
     `dist/${entry}.d.ts`,
@@ -42,7 +42,8 @@ for (const file of requiredFiles) {
 
 const packageManifest = JSON.parse(readFileSync("package.json", "utf8"));
 assert.equal(packageManifest.name, "@wout4375975/mrsubsidie-pm-core");
-assert.equal(packageManifest.version, "0.3.0");
+assert.equal(packageManifest.version, "0.4.0");
+assert.ok(packageManifest.exports["./project-config"]);
 assert.ok(packageManifest.exports["./regelingen"]);
 assert.ok(packageManifest.exports["./partner-documents"]);
 assert.equal(packageManifest.private, false);
@@ -77,5 +78,12 @@ const esmRegelingen = await import(
 const cjsRegelingen = require(resolve("dist/regelingen/index.cjs"));
 assert.deepEqual([...esmRegelingen.REGELING_CODES], ["SLIM", "MIT", "HOP"]);
 assert.equal(cjsRegelingen.getRegelingConfigForCode("HOP").defaultSubsidyPercentage, 100);
+
+const esmProjectConfig = await import(
+  pathToFileURL(resolve("dist/project-config.js")).href
+);
+const cjsProjectConfig = require(resolve("dist/project-config.cjs"));
+assert.equal(typeof esmProjectConfig.createProjectConfig, "function");
+assert.equal(typeof cjsProjectConfig.createProjectConfig, "function");
 
 console.log("Package-build, UI-ingangen en tokenloze gitdistributie zijn gevalideerd.");
