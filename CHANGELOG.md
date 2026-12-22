@@ -2,6 +2,11 @@
 
 Alle relevante wijzigingen aan deze package worden in dit bestand vastgelegd.
 
+## 0.5.0 — 2026-12-22
+
+- Nieuwe ingang `./airtable`: `createAirtableClient({ getBaseId, getApiKey })` met `listRecords` (volgt de offset-cursor over alle pagina's, geen grens van 1000 records; `maxRecords` stopt eerder), `getRecord`, `createRecord`, `updateRecord`, `deleteRecord`, `uploadAttachment` en `request`. Herhaalt GET/HEAD/PATCH bij 429 en 5xx (met `Retry-After`), POST en DELETE nooit tenzij `retryMode: "safe"`. Fouten dragen een `cause` met Airtable-foutcode, status, methode en URL. Plus `equalsFormula` en `escapeAirtableFormulaValue`. Gedrag ongewijzigd overgenomen uit de gedeelde portal (`portal-v1.0.3`); tabelnamen, auditlog en conflictafhandeling blijven in de portal.
+- Geen nieuwe dependencies.
+
 ## 0.4.0 — 2026-12-21
 
 - Nieuwe ingang `./project-config`: `createProjectConfig(environment)` valideert de `PROJECT_*`- en `AIRTABLE_BASE_ID`-instellingen van een deployment en bouwt de projectconfiguratie (`ProjectConfig`, `ProjectEnvironment`). Inhoud ongewijzigd overgenomen uit de gedeelde portal (`portal-v1.0.2`); de functie is puur, de portal houdt de cache en leest `process.env`.

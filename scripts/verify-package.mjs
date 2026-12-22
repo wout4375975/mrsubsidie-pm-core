@@ -25,7 +25,7 @@ const requiredFiles = [
   "dist/index.js",
   "dist/index.cjs",
   "dist/index.d.ts",
-  ...["partner-documents", "project-config", "regelingen/index"].flatMap(entry => [
+  ...["airtable", "partner-documents", "project-config", "regelingen/index"].flatMap(entry => [
     `dist/${entry}.js`,
     `dist/${entry}.cjs`,
     `dist/${entry}.d.ts`,
@@ -42,7 +42,8 @@ for (const file of requiredFiles) {
 
 const packageManifest = JSON.parse(readFileSync("package.json", "utf8"));
 assert.equal(packageManifest.name, "@wout4375975/mrsubsidie-pm-core");
-assert.equal(packageManifest.version, "0.4.0");
+assert.equal(packageManifest.version, "0.5.0");
+assert.ok(packageManifest.exports["./airtable"]);
 assert.ok(packageManifest.exports["./project-config"]);
 assert.ok(packageManifest.exports["./regelingen"]);
 assert.ok(packageManifest.exports["./partner-documents"]);
@@ -85,5 +86,11 @@ const esmProjectConfig = await import(
 const cjsProjectConfig = require(resolve("dist/project-config.cjs"));
 assert.equal(typeof esmProjectConfig.createProjectConfig, "function");
 assert.equal(typeof cjsProjectConfig.createProjectConfig, "function");
+
+const esmAirtable = await import(pathToFileURL(resolve("dist/airtable.js")).href);
+const cjsAirtable = require(resolve("dist/airtable.cjs"));
+assert.equal(typeof esmAirtable.createAirtableClient, "function");
+assert.equal(typeof cjsAirtable.createAirtableClient, "function");
+assert.equal(esmAirtable.equalsFormula("A", 'x"y'), '{A} = "x\\"y"');
 
 console.log("Package-build, UI-ingangen en tokenloze gitdistributie zijn gevalideerd.");
