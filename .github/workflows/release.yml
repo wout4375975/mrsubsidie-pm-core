@@ -1,0 +1,43 @@
+name: Release
+
+# Tags the version in package.json once Core CI has passed on main.
+on:
+  workflow_run:
+    workflows: [Core CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout the tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+
+      - name: Create the release when the version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(node -p "require('./package.json').version")"
+          if git rev-parse --verify --quiet "refs/tags/$tag" > /dev/null; then
+            echo "$tag already exists; no release needed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          sha=$(git rev-parse HEAD)
+          gh release create "$tag" --target "$sha" --title "$tag" --generate-notes
+          echo "Release $tag: $sha" >> "$GITHUB_STEP_SUMMARY"
