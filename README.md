@@ -4,7 +4,7 @@
 
 ## Status en publieke API
 
-Versie `0.2.0` leverde de eerste UI-subpath-exports. Versie `0.3.0` voegde de regelingen (`./regelingen`) en de documentcategorieën (`./partner-documents`) toe. Versie `0.4.0` voegt de projectconfiguratie (`./project-config`) toe. Importeer uitsluitend via de gedocumenteerde package-ingangen, bijvoorbeeld:
+Versie `0.2.0` leverde de eerste UI-subpath-exports. Versie `0.3.0` voegde de regelingen (`./regelingen`) en de documentcategorieën (`./partner-documents`) toe. Versie `0.4.0` voegde de projectconfiguratie (`./project-config`) toe. Versie `0.5.0` voegt de Airtable-client (`./airtable`) toe. Importeer uitsluitend via de gedocumenteerde package-ingangen, bijvoorbeeld:
 
 ```ts
 import { Badge } from "@wout4375975/mrsubsidie-pm-core/ui/badge";
@@ -22,7 +22,7 @@ De openbare core-repository is de standaarddistributieroute voor portals zonder 
 ```json
 {
   "dependencies": {
-    "@wout4375975/mrsubsidie-pm-core": "git+https://github.com/wout4375975/mrsubsidie-pm-core.git#v0.4.0"
+    "@wout4375975/mrsubsidie-pm-core": "git+https://github.com/wout4375975/mrsubsidie-pm-core.git#v0.5.0"
   }
 }
 ```
